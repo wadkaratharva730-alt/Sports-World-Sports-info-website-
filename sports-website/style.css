@@ -1,0 +1,240 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Same blue-to-purple colours and light streaks as the home image */
+body {
+  min-height: 100vh; padding: 32px 16px; text-align: center; color: #fff;
+  font-family: Saira, Arial, sans-serif;
+  background:
+    radial-gradient(circle at 50% -10%, #ff2a2a2e, transparent 55%),
+    repeating-linear-gradient(115deg, transparent 0 46px, #ff2a2a1f 46px 50px, transparent 50px 120px),
+    linear-gradient(160deg, #0b0b0d, #1a0508 60%, #2a0509) fixed;
+}
+h1 { font-style: italic; font-weight: 800; font-size: clamp(2rem, 5vw, 3.2rem); }
+
+/* Page 1 */
+.home { display: grid; place-items: center; padding: 0; background: #0a0000; overflow: hidden; }
+.stage {
+  position: relative; width: min(100vw, 177.6vh); aspect-ratio: 1672 / 941;
+  background: url(images/background.jpg) center / cover;
+}
+.sticker {
+  position: absolute; width: clamp(38px, 7vw, 90px); aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; font-size: clamp(20px, 4vw, 52px);
+  background: #fff; border: 3px solid #ff2a2a; box-shadow: 0 8px 18px #0008;
+  animation: float 4s ease-in-out infinite alternate;
+}
+.s1 { left: 8%;  top: 12%; }  .s2 { left: 30%; top: 8%;  animation-delay: -1s; }
+.s3 { right: 12%; top: 13%; animation-delay: -2s; }  .s4 { left: 12%; bottom: 10%; animation-delay: -3s; }
+.s5 { right: 28%; bottom: 8%; animation-delay: -1.5s; }  .s6 { right: 7%; bottom: 18%; }
+@keyframes float { from { translate: 0 -6px; rotate: -8deg; } to { translate: 0 8px; rotate: 8deg; } }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 12px 28px; border-radius: 40px; background: linear-gradient(90deg, #ff2a2a, #ff7a00);
+  font-weight: 800; font-style: italic; font-size: 1.05rem; text-decoration: none; color: #fff;
+  box-shadow: 0 0 18px #ff2a2a88; transition: transform .2s;
+}
+.btn:hover { transform: scale(1.07); }
+a:focus-visible { outline: 3px solid #ffe45c; outline-offset: 4px; }
+.fav { position: absolute; top: 69%; left: 50%; translate: -50% 0; white-space: nowrap; font-size: clamp(.9rem, 2.2vw, 1.8rem); padding: .6em 1.8em; }
+
+
+/* Shiny black player names */
+.name span {
+  background: linear-gradient(100deg, #000 35%, #777 50%, #000 65%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 3s linear infinite;
+}
+@keyframes shine { to { background-position: -250% 0; } }
+
+/* Layout */
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px 40px; margin: 40px auto; max-width: 1200px; }
+.item { width: 250px; display: flex; flex-direction: column; align-items: center; }
+.four .item { width: 230px; }
+
+/* 3D rotating card */
+.scene { width: 100%; aspect-ratio: 5 / 6; perspective: 1000px; position: relative; z-index: 1; }
+.card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: spin 9s linear infinite; }
+.item:hover .card, .item:focus-within .card { animation-play-state: paused; }
+@keyframes spin { to { transform: rotateY(360deg); } }
+.face {
+  position: absolute; inset: 0; padding: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
+  border: 3px solid #ff2a2a; border-radius: 14px; background: linear-gradient(160deg, #1c1c20, #2a0a0e); box-shadow: 0 0 22px #ff2a2a66;
+}
+/* inner rounded frame, as in your sketch */
+.face::after { content: ""; position: absolute; inset: 11px; border: 2px solid #ff2a2a99; border-radius: 28px; pointer-events: none; }
+.back { transform: rotateY(180deg); }
+.face img { width: 100%; }
+.photo { position: relative; width: 100%; flex: 1; border-radius: 20px; overflow: hidden; background: #ffffff18; }
+.photo::before { content: attr(data-initials); position: absolute; inset: 0; display: grid; place-items: center; font-size: 4rem; font-weight: 800; }
+.photo span { position: absolute; inset: 0; background-position: center top; background-size: cover; }
+
+/* Soft yellow spotlight from below */
+.item::after {
+  content: ""; width: 120%; height: 90px; margin-top: -34px; order: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 80%, #ffe45c55, #ffe45c18 45%, transparent 70%);
+}
+.item .btn { order: 2; margin-top: -20px; position: relative; }
+.back-link { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { .card, .sticker, .name span { animation: none; } }
+
+/* Sport name across the equipment, as in your sketch */
+.word {
+  position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; rotate: -28deg;
+  font-size: 2rem; font-weight: 800; font-style: italic;
+  text-shadow: 0 2px 4px #000, 0 0 12px #000;
+}
+.sticker img { width: 118%; max-width: none; }
+.face > img { height: 100%; object-fit: cover; border-radius: 20px; }
+
+/* Shiny Audiowide sport names on page 2 */
+.sport { font-family: Audiowide, sans-serif; font-style: normal; font-weight: 400; letter-spacing: .03em; }
+.t { position: relative; display: inline-block; }
+.t::before { content: attr(data-t); position: absolute; inset: 0; color: var(--o); -webkit-text-stroke: 5px var(--o); }
+.t span {
+  position: relative; background: var(--g) 0 0 / 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 3.5s linear infinite;
+}
+.football { --o: #000; --g: linear-gradient(100deg, #ffb800 20%, #fff7b8 38%, #ffd400 50%, #e09a00 72%, #fff3a0 90%); }
+.cricket  { --o: #000; --g: linear-gradient(100deg, #2f6bff 20%, #b5c9ff 38%, #1f4fe0 50%, #14308f 72%, #8aa9ff 90%); }
+.f1       { --o: #000; --g: linear-gradient(100deg, #ff3b30 20%, #ffc2ba 38%, #ff1f1f 50%, #c40000 72%, #ff7a6e 90%); }
+@keyframes shine { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .t span { animation: none; } }
+
+/* Sport buttons sit on black so the shiny colours stand out */
+.btn.sport { background: #0b0b0d; border: 2px solid #ff2a2a; }
+
+/* ---------- Navigation ---------- */
+.top { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: -8px auto 18px; padding-bottom: 12px; border-bottom: 1px solid #ff2a2a55; }
+.brand { font: 1.2rem Audiowide, sans-serif; color: #fff; text-decoration: none; text-shadow: 0 0 14px #ff2a2a; }
+.top span a { color: #fff; margin-left: 22px; text-decoration: none; font-weight: 500; border-bottom: 2px solid transparent; }
+.top span a:hover { border-color: #ff2a2a; }
+
+/* ---------- Page entrance and transition ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: .25s ease-in both fade-out; }
+::view-transition-new(root) { animation: .45s ease-out both slide-in; }
+@keyframes fade-out { to { opacity: 0; filter: blur(6px); } }
+@keyframes slide-in { from { opacity: 0; translate: 0 24px; } }
+body > main, body > h1 { animation: slide-in .6s ease-out both; }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: linear-gradient(115deg, #ff2a2a, #ff7a00 50%, transparent 51%); animation: flash .7s ease-out forwards; }
+@keyframes flash { from { opacity: .55; } to { opacity: 0; visibility: hidden; } }
+.item:hover .face { box-shadow: 0 0 40px #ff2a2acc; }
+
+/* ---------- Player profile ---------- */
+.profile { max-width: 1000px; margin: 30px auto; display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 36px; text-align: left; align-items: start; }
+.portrait { aspect-ratio: .92; border-radius: 20px; border: 3px solid #ff2a2a; box-shadow: 0 0 34px #ff2a2a88; background: #ffffff14 center top / cover; }
+.tag { color: #ff7a6e; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; }
+.info h2 { margin-top: 18px; font-size: .9rem; color: #ff7a6e; letter-spacing: .08em; text-transform: uppercase; }
+.info p, .info li { line-height: 1.6; color: #eee; }
+.info ul { padding-left: 20px; }
+.stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 22px 0; }
+.stat { min-width: 120px; padding: 14px 18px; border: 2px solid #ff2a2a; border-radius: 14px; background: #1c1c20; box-shadow: 0 0 16px #ff2a2a44; text-align: center; }
+.stat b { display: block; font: 1.9rem Audiowide, sans-serif; color: #ffd400; }
+.stat span { font-size: .85rem; color: #ddd; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Animated numbers (pure CSS) */
+@property --n { syntax: "<integer>"; initial-value: 0; inherits: false; }
+.count { --n: var(--t); counter-reset: c var(--n); animation: count 2.2s ease-out both; }
+.count::after { content: counter(c); }
+@keyframes count { from { --n: 0; } }
+
+/* ---------- Records page ---------- */
+.lead { margin: 8px 0 0; opacity: .85; }
+.recs { gap: 24px; }
+.rec { width: 250px; padding: 18px; border: 2px solid #ff2a2a; border-radius: 18px; background: #1c1c20; box-shadow: 0 0 20px #ff2a2a44; color: #fff; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .25s, box-shadow .25s; }
+.rec:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 0 36px #ff2a2acc; }
+.thumb { width: 96px; aspect-ratio: 1; border-radius: 50%; border: 3px solid #ff2a2a; background: #333 center top / cover; }
+.stat2 b { display: block; font: 2.4rem Audiowide, sans-serif; color: #ffd400; }
+.stat2 span { color: #ddd; }
+.rec em { font-style: normal; font-weight: 800; }
+
+@media (max-width: 760px) { .profile { grid-template-columns: 1fr; } .btn { padding: 14px 30px; } }
+@media (prefers-reduced-motion: reduce) { body::after { display: none; } .count, body > main, body > h1 { animation: none; } }
+
+/* ---------- Search bar ---------- */
+.search { display: flex; gap: 10px; max-width: 560px; margin: 22px auto 6px; }
+.search input { flex: 1; min-width: 0; padding: 12px 20px; border-radius: 40px; border: 2px solid #ff2a2a; background: #0b0b0d; color: #fff; font: 1rem Saira, sans-serif; box-shadow: 0 0 16px #ff2a2a55; }
+.search input::placeholder { color: #aaa; }
+.search input:focus { outline: none; box-shadow: 0 0 26px #ff2a2acc; }
+.search .btn { border: 0; cursor: pointer; font-family: Saira, sans-serif; }
+.hint { font-size: .85rem; opacity: .75; }
+
+/* ---------- Cinematic sport intro ---------- */
+body.zooming > *:not(.fx) { animation: zoomin 2.7s ease-in forwards; }
+@keyframes zoomin { to { transform: scale(1.9); filter: blur(6px); opacity: .2; } }
+.fx { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #000; animation: fxin .35s both; }
+@keyframes fxin { from { opacity: 0; } }
+.fx::before, .fx::after { content: ""; position: absolute; left: 0; right: 0; height: 0; background: #000; z-index: 9; animation: bars .7s .1s ease-out forwards; }
+.fx::before { top: 0; } .fx::after { bottom: 0; }
+@keyframes bars { to { height: 9vh; } }
+.shake, .shake > * { position: absolute; inset: 0; }
+.vig { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(ellipse at center, transparent 40%, #000d 100%); }
+.fade { position: absolute; inset: 0; z-index: 10; background: #000; opacity: 0; animation: fadeout 2.7s linear both; }
+@keyframes fadeout { 0%, 90% { opacity: 0; } 100% { opacity: 1; } }
+.flash { background: radial-gradient(circle at 50% 60%, #fff 0, #fff8 25%, transparent 60%); opacity: 0; animation: flash 2.7s both; }
+@keyframes flash { 0%, 36% { opacity: 0; } 39% { opacity: .95; } 52%, 100% { opacity: 0; } }
+
+/* Football: push in on the photo, kick, then rush into the ball */
+.fb-bg { background: url(images/football-photo.jpg) center 60% / cover; filter: blur(30px) brightness(.4); transform: scale(1.2); }
+.fb-ph { -webkit-mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent); background: url(images/football-photo.jpg) center / auto 100% no-repeat; transform-origin: 50% 60%; animation: fb 2.7s both; }
+@keyframes fb {
+  0% { transform: scale(1.02); filter: brightness(.65); animation-timing-function: ease-out; }
+  34% { transform: scale(1.28); filter: brightness(1); animation-timing-function: cubic-bezier(.2, 0, .3, 1); }
+  38% { transform: scale(1.36) translate(0, 6px); filter: brightness(1.4); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
+  100% { transform: scale(11); filter: blur(14px) brightness(1.5); }
+}
+.shake:has(.fb-ph) { animation: shake 2.7s both; }
+@keyframes shake { 0%, 36% { translate: 0 0; } 40% { translate: -14px 10px; } 44% { translate: 12px -9px; } 48% { translate: -8px 6px; } 54%, 100% { translate: 0 0; } }
+.fb-ring { inset: auto; left: 50%; top: 60%; width: 50px; height: 50px; margin: -25px; border: 5px solid #fff; border-radius: 50%; opacity: 0; animation: ring 2.7s both; }
+@keyframes ring { 0%, 37% { opacity: 0; transform: scale(.2); } 39% { opacity: .9; } 70%, 100% { opacity: 0; transform: scale(34); } }
+.fb-streak { inset: auto; left: 0; right: 0; top: 60%; height: 3px; background: linear-gradient(90deg, transparent, #fff, transparent); opacity: 0; animation: streak 2.7s both; }
+@keyframes streak { 0%, 37% { opacity: 0; transform: scaleX(0); } 40% { opacity: 1; transform: scaleX(1); } 60%, 100% { opacity: 0; transform: scaleX(1.4); } }
+.fb-grass i { position: absolute; left: 50%; top: 76%; width: 7px; height: 22px; background: #3f9a2a; border-radius: 3px; opacity: 0; animation: bit 1.2s var(--d) ease-out forwards; animation-delay: calc(1s + var(--d)); }
+@keyframes bit { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(540deg); } }
+.fb-grass { inset: 0; }
+
+/* Cricket: your cricket image, bat whoosh, impact on the red ball, then rush into it */
+.fx-cricket { --W: calc(100vh * 1.328); --bx: calc(50% + .13 * var(--W)); }
+.ck-bg { background: url(images/cricket-photo.jpg) center / cover; filter: blur(28px) brightness(.45); transform: scale(1.2); }
+.ck-ph { inset: auto; position: absolute; left: 50%; top: 0; height: 100vh; width: var(--W); margin-left: calc(var(--W) / -2);
+  background: url(images/cricket-photo.jpg) center / 100% 100%; transform-origin: 63% 78%; animation: ck 2.7s both;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent); }
+@keyframes ck {
+  0% { transform: scale(1.02); filter: brightness(.7); animation-timing-function: ease-out; }
+  34% { transform: scale(1.35); filter: brightness(1.05); animation-timing-function: cubic-bezier(.2, 0, .3, 1); }
+  38% { transform: scale(1.45) translate(0, 5px); filter: brightness(1.5); animation-timing-function: cubic-bezier(.55, 0, 1, .5); }
+  100% { transform: translate(-17.3vh, -28vh) scale(14); filter: blur(14px) brightness(1.6); }
+}
+.shake:has(.ck-ph) { animation: shake 2.7s both; }
+.ck-sweep { inset: auto; position: absolute; top: -10%; bottom: -10%; width: 16%; left: -30%; background: linear-gradient(100deg, transparent, #ffffffb0, transparent); transform: skewX(-20deg); filter: blur(6px); opacity: 0; animation: sweep 2.7s both; }
+@keyframes sweep { 0%, 22% { left: -30%; opacity: 0; } 25% { opacity: 1; } 36% { left: 80%; opacity: 1; } 40%, 100% { left: 115%; opacity: 0; } }
+.ck-ring { inset: auto; position: absolute; left: var(--bx); top: 78%; width: 50px; height: 50px; margin: -25px; border: 5px solid #fff; border-radius: 50%; opacity: 0; animation: ring 2.7s both; }
+.flash.ck { background: radial-gradient(circle at var(--bx) 78%, #fff 0, #ffe9a0aa 20%, transparent 55%); }
+.ck-sparks { inset: auto; position: absolute; left: var(--bx); top: 78%; }
+.ck-sparks i { position: absolute; width: 3px; height: var(--l); margin-top: calc(var(--l) * -.5); background: linear-gradient(#fff, #ffcf5a, transparent); transform-origin: 50% 100%; opacity: 0; animation: spark 1s .98s ease-out forwards; }
+@keyframes spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-200px); } }
+
+/* Formula 1: your car photo, rushing at the camera with a swerve and speed lines */
+.f1-bg { background: url(images/f1-photo.jpg) center / cover; filter: blur(24px) brightness(.4) saturate(1.3); transform: scale(1.3); }
+.f1-ph { inset: auto; position: absolute; left: 50%; top: 0; height: 100vh; width: 50vh; margin-left: -25vh;
+  background: url(images/f1-photo.jpg) center / 100% 100%; transform-origin: 50% 66%; animation: f1 2.7s both;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6% 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6% 94%, transparent); }
+@keyframes f1 {
+  0% { transform: scale(1) rotate(0); filter: brightness(.7); animation-timing-function: ease-in-out; }
+  25% { transform: translate(-3vh, 0) scale(1.25) rotate(-4deg); filter: brightness(1); animation-timing-function: ease-in-out; }
+  48% { transform: translate(4vh, 0) scale(1.8) rotate(5deg); animation-timing-function: ease-in-out; }
+  68% { transform: translate(-3vh, 0) scale(3.2) rotate(-4deg); filter: blur(2px); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  100% { transform: scale(10) rotate(2deg); filter: blur(10px) brightness(1.6); }
+}
+.shake:has(.f1-ph) { animation: shake2 2.7s both; }
+.f1-warp { background: repeating-conic-gradient(from 0deg at 50% 66%, transparent 0 2.2deg, #ffffff3a 2.2deg 2.8deg);
+  -webkit-mask: radial-gradient(circle at 50% 66%, transparent 12%, #000 70%); mask: radial-gradient(circle at 50% 66%, transparent 12%, #000 70%);
+  transform-origin: 50% 66%; opacity: 0; animation: warp 2.7s both; }
+@keyframes warp { 0%, 20% { opacity: 0; transform: scale(1); } 45% { opacity: .8; } 100% { opacity: 1; transform: scale(2.4); } }
+.f1-flare { inset: auto; position: absolute; left: 0; right: 0; top: 66%; height: 4px; background: linear-gradient(90deg, transparent, #7fe7ff, #fff, #7fe7ff, transparent); box-shadow: 0 0 40px 10px #7fe7ff88; opacity: 0; animation: streak 2.7s .2s both; }
